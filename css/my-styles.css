@@ -18,6 +18,7 @@ body.site-body {
     color: #141113;
     margin: 0;
     line-height: 1.65;
+    overflow-x: hidden;
 }
 
 .site-header {
@@ -130,21 +131,25 @@ button:focus-visible {
     overflow: hidden;
 }
 
+/* Full-bleed, screen-filling horizontal gallery strip */
 .site-main > section.w3-row-padding {
     display: flex;
     flex-direction: row;
     flex-wrap: nowrap;
     align-items: stretch;
+    width: 100vw;
+    margin-left: calc(50% - 50vw);
+    min-height: 72vh;
     overflow-x: auto;
     overflow-y: visible;
-    padding: 24px 32px 40px 12px;
+    padding: 20px 40px 36px 24px;
     scroll-snap-type: x proximity;
 }
 
 .site-main > section.w3-row-padding > .w3-col {
-    flex: 0 0 330px;
-    width: 330px;
-    max-width: 330px;
+    flex: 0 0 78vw;
+    width: 78vw;
+    max-width: 78vw;
     display: flex;
     scroll-snap-align: start;
     position: relative;
@@ -153,14 +158,14 @@ button:focus-visible {
 
 @media (min-width: 601px) {
     .site-main > section.w3-row-padding > .w3-col {
-        flex: 0 0 460px;
-        width: 460px;
-        max-width: 460px;
+        flex: 0 0 560px;
+        width: 560px;
+        max-width: 560px;
     }
 }
 
 .site-main > section.w3-row-padding > .w3-col + .w3-col {
-    margin-left: -64px;
+    margin-left: -72px;
 }
 
 .site-main > section.w3-row-padding > .w3-col:hover,
@@ -176,7 +181,7 @@ button:focus-visible {
     height: 100%;
     display: flex;
     flex-direction: column;
-    box-shadow: 0 10px 28px rgba(20, 17, 19, 0.14);
+    box-shadow: 0 12px 32px rgba(20, 17, 19, 0.16);
 }
 
 .gallery-card > a {
@@ -193,7 +198,7 @@ button:focus-visible {
     display: flex;
     flex-direction: column;
     justify-content: flex-start;
-    padding-bottom: 16px;
+    padding: 16px 22px 24px;
 }
 
 .gallery-card h3,
@@ -201,7 +206,12 @@ button:focus-visible {
 .focus-band h3 {
     color: #ff006c;
     letter-spacing: 0.5px;
-    margin-top: 8px;
+    margin-top: 4px;
+    font-size: 1.5rem;
+}
+
+.gallery-card p {
+    font-size: 1.05rem;
 }
 
 .gallery-img {
