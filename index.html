@@ -6,16 +6,31 @@
     <title>Christian Vazquez | Graphic Design Portfolio</title>
     <link rel="stylesheet" href="https://www.w3schools.com/w3css/4/w3.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
-    <link rel="stylesheet" href="css/my-styles.css?v=13">
+    <link rel="stylesheet" href="css/my-styles.css?v=14">
+    <style>
+        .contact-confirmation-box {
+            display: none;
+            margin-top: 14px;
+            padding: 12px 16px;
+            border-radius: 8px;
+            border: 1.5px solid #ff006c;
+            background-color: rgba(255, 255, 255, 0.9);
+            color: #141113;
+        }
+        .contact-confirmation-box.is-visible {
+            display: block;
+        }
+    </style>
 </head>
 <body class="site-body">
 
     <header class="w3-container site-header">
         <h1>Christian Vazquez</h1>
-        <nav class="site-nav">
+        <nav class="site-nav" aria-label="Primary navigation">
             <ul>
                 <li><a href="index.html">Gallery</a></li>
                 <li><a href="resume.html">Resume</a></li>
+                <li><a href="contact.html">Contact</a></li>
             </ul>
         </nav>
     </header>
@@ -25,6 +40,13 @@
             <h2>Apparel, Typography &amp; Visual Identity</h2>
             <p>Work by Christian Vazquez across garment graphics, posters, and photography.</p>
             <a href="resume.html" class="w3-button hero-cta">View Resume</a>
+            <a href="mailto:cdravenv@gmail.com?subject=Portfolio%20Inquiry" id="quick-contact-btn" class="w3-button hero-cta">Email cdravenv@gmail.com</a>
+            <button type="button" id="copy-address-btn" class="w3-button hero-cta">Copy Email</button>
+
+            <div id="email-status" class="contact-confirmation-box" role="status" aria-live="polite">
+                <span id="email-status-msg"></span>
+                <a href="contact.html">Open full contact form</a>
+            </div>
         </section>
 
         <div class="w3-container w3-padding-16">
@@ -148,17 +170,4 @@
                     <h3>Creative Direction</h3>
                     <p>Focused on visual identity, apparel graphics, and campaign visuals for streetwear, fashion, and music.</p>
                 </div>
-                <div class="w3-col s12 m6">
-                    <h3>Process and Tools</h3>
-                    <p>Built across Photoshop, Illustrator, InDesign, Blender, and home screen printing.</p>
-                </div>
-            </div>
-        </section>
-    </main>
-
-    <footer class="w3-container w3-center w3-padding-24 site-footer">
-        <p>&copy; 2026 Christian Vazquez</p>
-    </footer>
-
-</body>
-</html>
+                <div class="w3-col s12 m
