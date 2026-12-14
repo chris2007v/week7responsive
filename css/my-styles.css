@@ -30,7 +30,7 @@ body.site-body {
 }
 
 .site-header h1 {
-    margin: 0 0 10px 0;
+    margin: 0 0 12px 0;
     text-transform: uppercase;
     letter-spacing: 3px;
     color: #141113;
@@ -40,21 +40,45 @@ body.site-body {
     list-style: none;
     margin: 0;
     padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
 }
 
 .site-nav li {
     display: inline-block;
-    margin-right: 18px;
+    margin-right: 0;
 }
 
-.site-nav a {
+/* Frosted glass pill buttons for nav links + View Resume CTA */
+.site-nav a,
+.site-main a.hero-cta,
+.hero-cta {
+    display: inline-block;
+    padding: 8px 16px;
+    background-color: rgba(255, 255, 255, 0.65);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1.5px solid #ff006c;
+    border-radius: 8px;
+    box-shadow: 0 6px 18px rgba(255, 0, 108, 0.16);
     color: #ff006c;
     text-decoration: none;
+    transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
 }
 
-.site-nav a:hover {
-    color: #141113;
-    text-decoration: underline;
+.site-nav a:hover,
+.site-main a.hero-cta:hover,
+.hero-cta:hover {
+    background-color: #ff006c;
+    color: #ffffff;
+    text-decoration: none;
+    transform: translateY(-2px);
+}
+
+.site-main a.hero-cta,
+.hero-cta {
+    margin-top: 8px;
 }
 
 .hero-banner {
@@ -72,37 +96,14 @@ body.site-body {
     color: #141113;
 }
 
-.site-main a {
+.site-main a:not(.hero-cta) {
     color: #ff006c;
     text-decoration: none;
 }
 
-.site-main a:hover {
+.site-main a:not(.hero-cta):hover {
     color: #141113;
     text-decoration: underline;
-}
-
-.site-main a.hero-cta,
-.hero-cta {
-    display: inline-block;
-    background-color: rgba(255, 255, 255, 0.65);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border: 1.5px solid #ff006c;
-    box-shadow: 0 6px 18px rgba(255, 0, 108, 0.16);
-    color: #ff006c;
-    margin-top: 8px;
-    border-radius: 8px;
-    text-decoration: none;
-    transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
-}
-
-.site-main a.hero-cta:hover,
-.hero-cta:hover {
-    background-color: #ff006c;
-    color: #ffffff;
-    text-decoration: none;
-    transform: translateY(-2px);
 }
 
 a:focus-visible,
@@ -125,32 +126,42 @@ button:focus-visible {
     overflow: hidden;
 }
 
-.w3-row-padding {
+/* Single horizontal overlapping scroll row with equal-height cards */
+.site-main > section.w3-row-padding {
     display: flex;
     flex-direction: row;
     flex-wrap: nowrap;
-    align-items: flex-start;
+    align-items: stretch;
     overflow-x: auto;
     overflow-y: visible;
-    padding: 18px 24px 28px 12px;
+    padding: 20px 28px 34px 12px;
     scroll-snap-type: x proximity;
 }
 
-.w3-row-padding > .w3-col {
-    flex: 0 0 280px;
-    width: 280px;
-    max-width: 280px;
+.site-main > section.w3-row-padding > .w3-col {
+    flex: 0 0 300px;
+    width: 300px;
+    max-width: 300px;
+    display: flex;
     scroll-snap-align: start;
     position: relative;
     transition: transform 0.25s ease, z-index 0s;
 }
 
-.w3-row-padding > .w3-col + .w3-col {
-    margin-left: -48px;
+@media (min-width: 601px) {
+    .site-main > section.w3-row-padding > .w3-col {
+        flex: 0 0 380px;
+        width: 380px;
+        max-width: 380px;
+    }
 }
 
-.w3-row-padding > .w3-col:hover,
-.w3-row-padding > .w3-col:focus-within {
+.site-main > section.w3-row-padding > .w3-col + .w3-col {
+    margin-left: -56px;
+}
+
+.site-main > section.w3-row-padding > .w3-col:hover,
+.site-main > section.w3-row-padding > .w3-col:focus-within {
     z-index: 20;
     transform: translateY(-6px);
 }
@@ -158,7 +169,18 @@ button:focus-visible {
 .gallery-card {
     position: relative;
     overflow: hidden;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
     box-shadow: 0 10px 28px rgba(20, 17, 19, 0.14);
+}
+
+.gallery-card > .w3-container {
+    flex: 1 1 auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
 }
 
 .gallery-card h3,
@@ -166,6 +188,7 @@ button:focus-visible {
 .focus-band h3 {
     color: #ff006c;
     letter-spacing: 1px;
+    margin-top: 8px;
 }
 
 .gallery-img {
