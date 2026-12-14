@@ -114,6 +114,24 @@ button:focus-visible {
     overflow: hidden;
 }
 
+.gallery-card {
+    position: relative;
+    overflow: visible;
+    transition: transform 0.25s ease, z-index 0s;
+}
+
+@media (min-width: 601px) {
+    .w3-row-padding .w3-col:nth-child(2) .gallery-card,
+    .w3-row-padding .w3-col:nth-child(3) .gallery-card {
+        margin-left: -32px;
+    }
+}
+
+.gallery-card:hover,
+.gallery-card:focus-within {
+    z-index: 10;
+}
+
 .gallery-card h3,
 .resume-panel h2,
 .focus-band h3 {
@@ -138,7 +156,7 @@ button:focus-visible {
 .gallery-card:hover .gallery-img,
 .gallery-card a:focus-visible .gallery-img {
     filter: blur(0);
-    transform: scale(1);
+    transform: scale(1.04);
 }
 
 .accent-text {
