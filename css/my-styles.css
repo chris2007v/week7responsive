@@ -5,8 +5,9 @@ body.site-body *:not(.fa) {
 }
 
 .fa {
-    font-family: FontAwesome;
-    font-weight: normal;
+    font-family: "FontAwesome", FontAwesome !important;
+    font-weight: normal !important;
+    font-style: normal !important;
 }
 
 body.site-body {
