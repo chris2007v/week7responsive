@@ -26,13 +26,13 @@ body.site-body {
     -webkit-backdrop-filter: blur(12px);
     border-bottom: 2px solid #ff006c;
     box-shadow: 0 8px 24px rgba(255, 0, 108, 0.10);
-    padding: 24px 20px;
+    padding: 24px 32px;
 }
 
 .site-header h1 {
     margin: 0 0 12px 0;
-    text-transform: uppercase;
-    letter-spacing: 3px;
+    text-transform: none;
+    letter-spacing: 0.5px;
     color: #141113;
 }
 
@@ -50,7 +50,6 @@ body.site-body {
     margin-right: 0;
 }
 
-/* Frosted glass pill buttons for nav links + View Resume CTA */
 .site-nav a,
 .site-main a.hero-cta,
 .hero-cta {
@@ -74,6 +73,11 @@ body.site-body {
     color: #ffffff;
     text-decoration: none;
     transform: translateY(-2px);
+}
+
+.site-main {
+    max-width: 100% !important;
+    padding: 0 24px;
 }
 
 .site-main a.hero-cta,
@@ -126,7 +130,6 @@ button:focus-visible {
     overflow: hidden;
 }
 
-/* Single horizontal overlapping scroll row with equal-height cards */
 .site-main > section.w3-row-padding {
     display: flex;
     flex-direction: row;
@@ -134,14 +137,14 @@ button:focus-visible {
     align-items: stretch;
     overflow-x: auto;
     overflow-y: visible;
-    padding: 20px 28px 34px 12px;
+    padding: 24px 32px 40px 12px;
     scroll-snap-type: x proximity;
 }
 
 .site-main > section.w3-row-padding > .w3-col {
-    flex: 0 0 300px;
-    width: 300px;
-    max-width: 300px;
+    flex: 0 0 330px;
+    width: 330px;
+    max-width: 330px;
     display: flex;
     scroll-snap-align: start;
     position: relative;
@@ -150,14 +153,14 @@ button:focus-visible {
 
 @media (min-width: 601px) {
     .site-main > section.w3-row-padding > .w3-col {
-        flex: 0 0 380px;
-        width: 380px;
-        max-width: 380px;
+        flex: 0 0 460px;
+        width: 460px;
+        max-width: 460px;
     }
 }
 
 .site-main > section.w3-row-padding > .w3-col + .w3-col {
-    margin-left: -56px;
+    margin-left: -64px;
 }
 
 .site-main > section.w3-row-padding > .w3-col:hover,
@@ -184,51 +187,4 @@ button:focus-visible {
 }
 
 .gallery-card h3,
-.resume-panel h2,
-.focus-band h3 {
-    color: #ff006c;
-    letter-spacing: 1px;
-    margin-top: 8px;
-}
-
-.gallery-img {
-    width: 100%;
-    aspect-ratio: 1 / 1;
-    height: auto;
-    object-fit: cover;
-    background-color: rgba(255, 0, 108, 0.06);
-    border-top-left-radius: 10px;
-    border-top-right-radius: 10px;
-    display: block;
-    filter: blur(12px);
-    transform: scale(1.08);
-    transition: filter 0.25s ease, transform 0.25s ease;
-}
-
-.gallery-card:hover .gallery-img,
-.gallery-card a:focus-visible .gallery-img {
-    filter: blur(0);
-    transform: scale(1.04);
-}
-
-.accent-text {
-    color: #ff006c;
-}
-
-.accent-tag {
-    background-color: #ff006c;
-    color: #ffffff;
-}
-
-.divider-line {
-    border-color: rgba(255, 0, 108, 0.22);
-}
-
-.site-footer {
-    background-color: rgba(255, 255, 255, 0.86);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border-top: 2px solid #ff006c;
-    color: #3a3237;
-    font-size: 0.95rem;
-}
+.resume-panel
