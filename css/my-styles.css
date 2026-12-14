@@ -1,7 +1,12 @@
 body.site-body,
-body.site-body * {
+body.site-body *:not(.fa) {
     font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
     font-weight: bold;
+}
+
+.fa {
+    font-family: FontAwesome;
+    font-weight: normal;
 }
 
 body.site-body {
